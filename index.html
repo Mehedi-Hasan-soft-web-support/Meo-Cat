@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meo Cat — স্মার্ট ক্যাট ব্যাগ চার্ম</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFFFFF;--surface:#F7F4FE;--card:#FFFFFF;--ink:#1B1626;--muted:#6B6479;--border:#E7E1F4;--warm:#8B5CF6;--warmsoft:#EFEAFB;
+--serif:"Noto Serif Bengali",Georgia,serif;--sans:"Hind Siliguri",system-ui,-apple-system,sans-serif;--mono:"JetBrains Mono",monospace;color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+h2{font-family:var(--serif);font-weight:700;font-size:clamp(30px,4.2vw,42px);line-height:1.2;margin:0}
+.subhead{color:var(--muted);font-size:18px;max-width:56ch;margin:14px 0 0}
+section{padding:84px 0}
+section.alt{background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 22px;border-radius:10px;font-family:var(--sans);font-size:15.5px;font-weight:600;text-decoration:none;cursor:pointer;border:1px solid var(--ink);background:transparent;color:var(--ink)}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--ink);color:#fff}
+.btn.primary:hover{background:#2D2D2B}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+nav .wrap{height:68px;display:flex;align-items:center;gap:26px}
+.brand{font-weight:700;font-size:21px;letter-spacing:-.01em;text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:9px}
+.brand-dot{width:10px;height:10px;border-radius:50%;background:var(--ink);display:inline-block}
+nav a.link{text-decoration:none;color:var(--muted);font-size:16px;font-weight:500}
+nav a.link:hover,nav a.link:focus-visible{color:var(--ink)}
+@media(max-width:980px){nav a.link{display:none}}
+</style>
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="brand-dot"></span> Meo Cat</a>
+    <a class="link" href="#preview">Preview</a>
+    <a class="link" href="#size">Size</a>
+    <a class="link" href="#how">How it works</a>
+    <a class="link" href="#battery">Battery</a>
+    <a class="link" href="#compare">Compare</a>
+    <a class="link" href="#faq">FAQ</a>
+    <a class="btn primary" href="#preorder">Pre-order</a>
+  </div>
+</nav>
+
+<style>
+.hero{padding:64px 0 72px}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:56px;align-items:center}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:13.5px;font-weight:600;color:var(--warm);background:var(--warmsoft);border-radius:999px;padding:6px 14px;margin:0 0 18px}
+.kicker b{font-family:var(--mono);font-size:12px}
+h1{font-family:var(--serif);font-weight:700;font-size:clamp(36px,5.2vw,56px);line-height:1.18;margin:0}
+h1 em{font-style:normal;color:var(--warm)}
+.hero-desc{color:var(--muted);font-size:18px;margin:20px 0 0;max-width:46ch}
+.hero-actions{display:flex;align-items:center;gap:22px;margin-top:32px;flex-wrap:wrap}
+.price-tag{font-size:14.5px;color:var(--muted)}
+.price-tag strong{display:block;font-size:25px;color:var(--ink);font-weight:700;line-height:1.2}
+.showcase{background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:20px}
+.photo-box{position:relative;border-radius:16px;overflow:hidden;background:#F0EAFB;aspect-ratio:5/4}
+.photo-box img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.photo-caption{display:flex;justify-content:space-between;align-items:center;padding:14px 4px 2px;font-size:14px;color:var(--muted);gap:12px}
+.photo-caption span:last-child{font-family:var(--mono);font-size:12px;white-space:nowrap}
+@media(max-width:840px){.hero-grid{grid-template-columns:1fr;gap:32px}}
+</style>
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="kicker">Made in Bangladesh <b></b></p>
+      <h1>তোমার নাম নিয়ে ঘুরবে <em>ছোট্ট এক বিড়াল</em>।</h1>
+      <p class="hero-desc">ব্যাগের চেইনে বা চাবির রিংয়ে ঝুলিয়ে নাও। পেছনের ইপক্সি-সিল করা QR কোড স্ক্যান করে নিজের নাম সেট করো। হাঁটলেই স্ক্রিনে ভেসে উঠবে তোমার নাম আর কিউট এক্সপ্রেশন।</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="#preorder">Pre-order Batch 01</a>
+        <div class="price-tag"><strong>৳1000</strong>৳২০০ দিয়ে বুকিং, বাকিটা ডেলিভারিতে</div>
+      </div>
+    </div>
+    <div class="showcase">
+      <div class="photo-box"><img src="https://raw.githubusercontent.com/Mehedi-Hasan-soft-web-support/Meo-Cat/main/Gemini_Generated_Image_152n41152n41152n.jpg" alt="Meo Mini, কালো বিড়ালের স্মার্ট ব্যাগ চার্ম"></div>
+      <div class="photo-caption"><span>Meo Mini, মিডনাইট ব্ল্যাক</span><span>0.96" OLED · USB-C</span></div>
+    </div>
+  </div>
+</header>
+
+
+
+<style>
+.sim-box{margin-top:40px;background:var(--card);border:1px solid var(--border);border-radius:20px;padding:32px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.cat-preview-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--bg);border:1px solid var(--border);border-radius:16px;padding:36px 20px}
+.cat-body{position:relative;width:176px;height:164px;background:#1B1B1D;border-radius:46px;display:flex;align-items:center;justify-content:center;box-shadow:0 18px 34px rgba(0,0,0,.16);transition:background .25s ease}
+.cat-body.white{background:#F6F4FA;border:1px solid #DCD5EA}
+.cat-ear{position:absolute;top:-16px;width:44px;height:44px;background:inherit;border-radius:10px;z-index:0}
+.cat-ear.left{left:18px;transform:rotate(-18deg)}
+.cat-ear.right{right:18px;transform:rotate(18deg)}
+.cat-body.white .cat-ear{border-top:1px solid #DCD5EA;border-left:1px solid #DCD5EA}
+.oled-bezel{position:relative;z-index:2;width:124px;height:76px;background:#090A0C;border-radius:14px;border:2px solid #3A3A3E;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#7CE8FF;text-align:center;padding:6px}
+.oled-name{font-family:var(--mono);font-size:14px;font-weight:600;letter-spacing:.05em;white-space:nowrap;overflow:hidden;max-width:110px}
+.oled-name.bn{font-family:var(--sans);letter-spacing:0;font-size:15px}
+.oled-face{font-family:var(--mono);font-size:16px;margin-top:4px;letter-spacing:.1em}
+.sim-controls label{display:block;font-size:15px;font-weight:600;margin-bottom:6px}
+.sim-controls input[type=text]{width:100%;padding:11px 14px;border:1px solid var(--border);border-radius:10px;font-family:var(--sans);font-size:16px;background:var(--bg);margin-bottom:18px}
+.chip-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.chip{padding:7px 14px;border:1px solid var(--border);background:var(--bg);border-radius:8px;font-family:var(--sans);font-size:14px;font-weight:500;cursor:pointer}
+.chip.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip:focus-visible{outline:2px solid var(--warm);outline-offset:2px}
+.hint{font-size:13.5px;color:var(--muted);margin:0}
+@media(max-width:840px){.sim-box{grid-template-columns:1fr;gap:32px}}
+</style>
+<section id="preview">
+  <div class="wrap">
+    <h2>See your name on the screen.</h2>
+    <p class="subhead">নিচে নিজের নাম লিখে এক্সপ্রেশন আর রঙ বদলে লাইভ প্রিভিউ দেখো। বাংলা বা ইংরেজি, দুটোই চলবে।</p>
+    <div class="sim-box">
+      <div class="cat-preview-wrap">
+        <div class="cat-body" id="catBody">
+          <div class="cat-ear left"></div><div class="cat-ear right"></div>
+          <div class="oled-bezel">
+            <div class="oled-name" id="screenName">MEHEDI</div>
+            <div class="oled-face" id="screenFace">^ _ ^</div>
+          </div>
+        </div>
+        <p class="hint" style="margin-top:18px">128 × 64 OLED preview</p>
+      </div>
+      <div class="sim-controls">
+        <label for="nameInput">1. Name on screen <span style="font-weight:400;color:var(--muted)">(সর্বোচ্চ ১১ অক্ষর)</span></label>
+        <input type="text" id="nameInput" maxlength="11" value="MEHEDI" placeholder="নাম লিখুন">
+        <label>Try one</label>
+        <div class="chip-row" id="nameChips">
+          <button type="button" class="chip" data-name="মেহেদী">মেহেদী</button>
+          <button type="button" class="chip" data-name="তাসনিম">তাসনিম</button>
+          <button type="button" class="chip" data-name="RAFI">RAFI</button>
+        </div>
+        <label>2. Expression</label>
+        <div class="chip-row" id="faceChips">
+          <button type="button" class="chip active" data-face="^ _ ^">খুশি</button>
+          <button type="button" class="chip" data-face="&gt; _ &lt;">নাইট আউল</button>
+          <button type="button" class="chip" data-face="♥ _ ♥">লাভ</button>
+          <button type="button" class="chip" data-face="- _ - zZ">ঘুমন্ত</button>
+        </div>
+        <label>3. Colour</label>
+        <div class="chip-row" id="colorChips">
+          <button type="button" class="chip active" data-color="black">মিডনাইট ব্ল্যাক</button>
+          <button type="button" class="chip" data-color="white">পার্ল হোয়াইট</button>
+        </div>
+        <p class="hint">আমদানি করা চার্মে বাংলা আসে না। এখানে আসে, কারণ ফন্টটা আমরা নিজেরা বসিয়েছি।</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.scale-row{margin-top:44px;display:flex;align-items:flex-end;gap:40px;flex-wrap:wrap;background:var(--card);border:1px solid var(--border);border-radius:20px;padding:40px 36px}
+.scale-item{display:flex;flex-direction:column;align-items:center;gap:14px}
+.scale-item .cap{font-size:14px;color:var(--muted);text-align:center;line-height:1.4}
+.scale-item .cap b{display:block;color:var(--ink);font-size:15px;font-weight:600}
+.obj-charm{width:105px;height:105px;border-radius:26px;background:#1B1B1D;position:relative;box-shadow:0 10px 22px rgba(0,0,0,.15)}
+.obj-charm::before,.obj-charm::after{content:"";position:absolute;top:-10px;width:28px;height:28px;background:#1B1B1D;border-radius:7px}
+.obj-charm::before{left:12px;transform:rotate(-18deg)}
+.obj-charm::after{right:12px;transform:rotate(18deg)}
+.obj-charm i{position:absolute;inset:0;margin:auto;width:74px;height:46px;background:#090A0C;border:2px solid #3A3A3E;border-radius:9px}
+.obj-coin{width:66px;height:66px;border-radius:50%;background:linear-gradient(145deg,#CFC6B4,#A79B85);border:1px solid #9A8E79}
+.obj-key{width:36px;height:145px;border-radius:18px 18px 6px 6px;background:linear-gradient(180deg,#C9C4BA,#9E9890);position:relative}
+.obj-key::after{content:"";position:absolute;top:14px;left:50%;transform:translateX(-50%);width:14px;height:14px;border-radius:50%;background:var(--card)}
+.obj-card{width:150px;height:95px;border-radius:9px;background:linear-gradient(145deg,#E8E2D8,#D3CBBD);border:1px solid #C6BDAD}
+@media(max-width:840px){.scale-row{gap:28px;padding:28px 20px;justify-content:center}}
+</style>
+<section class="alt" id="size">
+  <div class="wrap">
+    <h2>How small is it, really?</h2>
+    <p class="subhead">অনলাইনে ছবি দেখে সাইজ বোঝা যায় না। নিচের জিনিসগুলো একে অন্যের সাথে সঠিক অনুপাতে আঁকা, তাই পাশাপাশি রেখে তুলনা করা যাবে।</p>
+    <div class="scale-row">
+      <div class="scale-item"><div class="obj-charm"><i></i></div><div class="cap"><b>Meo Mini</b>40 mm wide</div></div>
+      <div class="scale-item"><div class="obj-coin"></div><div class="cap"><b>৫ টাকার কয়েন</b>25 mm</div></div>
+      <div class="scale-item"><div class="obj-key"></div><div class="cap"><b>House key</b>55 mm long</div></div>
+      <div class="scale-item"><div class="obj-card"></div><div class="cap"><b>Credit card</b>86 × 54 mm</div></div>
+    </div>
+    <p class="subhead" style="margin-top:24px">ওজন প্রায় ২২ গ্রাম, মানে একটা চাবির চেয়ে সামান্য ভারী। ব্যাগে ঝুলিয়ে রাখলে টের পাওয়া যায় না।</p>
+  </div>
+</section>
+
+<style>
+.flow-list{margin-top:44px;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.flow-item{border-top:2px solid var(--ink);padding-top:20px}
+.flow-num{font-family:var(--mono);font-size:13px;font-weight:700;color:var(--warm);margin-bottom:8px}
+.flow-item h3{font-size:20px;margin:0 0 8px;font-weight:700}
+.flow-item p{margin:0;color:var(--muted);font-size:16px}
+@media(max-width:840px){.flow-list{grid-template-columns:1fr;gap:28px}}
+</style>
+<section id="how">
+  <div class="wrap">
+    <h2>Scan once, carry it everywhere.</h2>
+    <p class="subhead">জটিল কোনো বাটন বা সেটিংসের ঝামেলা নেই। প্রতিটি Meo Cat-এর পেছনে স্বচ্ছ ইপক্সি রেজিনে সিল করা QR কোড দেওয়া আছে।</p>
+    <div class="flow-list">
+      <div class="flow-item"><div class="flow-num">STEP 01 / SCAN</div><h3>Scan the QR on the back</h3><p>ফোনের ক্যামেরা ধরলেই সরাসরি তোমার ডিভাইসের কন্ট্রোল পেজ খুলে যাবে। কোনো অ্যাকাউন্ট লাগবে না।</p></div>
+      <div class="flow-item"><div class="flow-num">STEP 02 / SET</div><h3>Set your name and face</h3><p>নাম, এক্সপ্রেশন আর কতক্ষণ জেগে থাকবে, সব এখান থেকে ঠিক করবে। সেভ করলেই ডিভাইসের নিজের মেমোরিতে লেখা হয়ে যাবে।</p></div>
+      <div class="flow-item"><div class="flow-num">STEP 03 / MOVE</div><h3>It wakes when you walk</h3><p>ব্যাগ স্থির থাকলে স্ক্রিন ঘুমিয়ে থাকে। হাঁটা শুরু করলেই মোশন সেন্সর বুঝে নিয়ে তোমার নাম দেখাতে শুরু করবে।</p></div>
+    </div>
+    <div style="margin-top:44px;background:var(--warmsoft);border-radius:18px;padding:30px 32px;max-width:720px">
+      <h3 style="font-family:var(--serif);font-size:23px;margin:0 0 10px">Lose the phone, keep the name.</h3>
+      <p style="margin:0;color:#4A2E8A;font-size:16.5px">সেটিংস ডিভাইসের নিজের মেমোরিতে (EEPROM) লেখা থাকে, অ্যাপে না। অ্যাপ বন্ধ করো, ফোন বদলাও, ব্যাটারি একেবারে শেষ হয়ে যাক। আবার চার্জ দিলে নামটা ঠিক যেমন ছিল তেমনই ফিরে আসবে।</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.calc{margin-top:40px;background:var(--card);border:1px solid var(--border);border-radius:20px;padding:36px;display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+.calc label{display:block;font-size:15.5px;font-weight:600;margin-bottom:14px}
+.calc input[type=range]{width:100%;accent-color:var(--warm)}
+.calc .marks{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:6px;font-family:var(--mono)}
+.result{text-align:center;background:var(--bg);border:1px solid var(--border);border-radius:16px;padding:34px 22px}
+.result .big{font-family:var(--serif);font-size:62px;font-weight:700;line-height:1;color:var(--warm)}
+.result .unit{font-size:19px;font-weight:600;margin-top:6px}
+.result .sub{font-size:14.5px;color:var(--muted);margin-top:12px}
+.calcnote{font-size:14.5px;color:var(--muted);margin:18px 0 0}
+@media(max-width:840px){.calc{grid-template-columns:1fr;gap:28px;padding:26px}}
+</style>
+<section class="alt" id="battery">
+  <div class="wrap">
+    <h2>How long will your charge last?</h2>
+    <p class="subhead">দশ দিন বলে দিলেই হয় না, কারণ যত বেশি হাঁটবে স্ক্রিন তত বেশি জাগবে। নিজের অভ্যাস বসিয়ে আসল হিসাবটা দেখে নাও।</p>
+    <div class="calc">
+      <div>
+        <label for="walkRange">দিনে গড়ে কত ঘণ্টা ব্যাগ নিয়ে চলাফেরা করো?</label>
+        <input type="range" id="walkRange" min="0.5" max="4" step="0.5" value="1.5">
+        <div class="marks"><span>30 min</span><span id="walkVal">১.৫ ঘণ্টা</span><span>4 hours</span></div>
+        <p class="calcnote">হিসাবটা ধরা হয়েছে এভাবে: স্ক্রিন জ্বললে ৩৫ মিলিঅ্যাম্পিয়ার, ঘুমালে ০.০৬ মিলিঅ্যাম্পিয়ার, আর ২৫০ mAh ব্যাটারির ব্যবহারযোগ্য অংশ ৮০ শতাংশ। চলার সময় স্ক্রিন প্রায় এক-তৃতীয়াংশ সময় জেগে থাকে।</p>
+      </div>
+      <div class="result">
+        <div class="big" id="dayOut">১৫</div>
+        <div class="unit">days per charge</div>
+        <div class="sub" id="dayNote">এক ঘণ্টা চার্জে</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.spec-table{width:100%;border-collapse:collapse;margin-top:16px}
+.spec-table td{padding:12px 0;border-bottom:1px solid var(--border);font-size:15.5px}
+.spec-table td:first-child{color:var(--muted);width:46%}
+.spec-table td:last-child{font-weight:600;text-align:right}
+@media(max-width:840px){.story-grid{grid-template-columns:1fr;gap:32px}}
+</style>
+<section id="specs">
+  <div class="wrap story-grid">
+    <div>
+      <h2>Made for campus life, and for gifting.</h2>
+      <p class="subhead">সাধারণ চাবির রিংয়ের মতো শুধু ঝুলে থাকার জন্য নয়। ক্লাস, ল্যাব কিংবা ভ্রমণে তোমার ব্যাগের চেইনে এটি আলাদা একটা লুক এনে দেবে।</p>
+      <p style="color:var(--muted);margin-top:16px">বন্ধুর জন্মদিনে বা বিদায় অনুষ্ঠানে উপহার হিসেবেও দারুণ, কারণ ওর নামটা স্ক্রিনে বসিয়ে দিলে জিনিসটা আর সাধারণ থাকে না। চার্জ ফুরালে যেকোনো Type-C ক্যাবল দিয়েই চার্জ করা যায়।</p>
+    </div>
+    <div>
+      <table class="spec-table">
+        <tr><td>Display</td><td>০.৯৬" মনোক্রোম OLED, ১২৮×৬৪</td></tr>
+        <tr><td>Controller</td><td>ESP32-C3, Bluetooth Low Energy</td></tr>
+        <tr><td>Sensor</td><td>৩-অক্ষ অ্যাক্সেলেরোমিটার</td></tr>
+        <tr><td>Memory</td><td>EEPROM, বিদ্যুৎ ছাড়াই সেটিংস রাখে</td></tr>
+        <tr><td>QR on the back</td><td>স্বচ্ছ ইপক্সি রেজিনে সিল করা</td></tr>
+        <tr><td>Battery</td><td>২৫০ mAh লিথিয়াম পলিমার</td></tr>
+        <tr><td>Charging</td><td>USB Type-C, পূর্ণ হতে প্রায় ৯০ মিনিট</td></tr>
+        <tr><td>Weight</td><td>প্রায় ২২ গ্রাম</td></tr>
+        <tr><td>Languages</td><td>বাংলা ও ইংরেজি</td></tr>
+        <tr><td>In the box</td><td>চার্ম, মেটাল ক্লিপ, Type-C ক্যাবল, QR কার্ড</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<style>
+.cmp{margin-top:38px;width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--border);border-radius:18px;overflow:hidden}
+.cmp th,.cmp td{padding:15px 18px;text-align:left;font-size:15.5px;border-bottom:1px solid var(--border)}
+.cmp thead th{background:var(--surface);font-weight:700;font-size:14.5px}
+.cmp thead th:last-child{color:var(--warm)}
+.cmp td:first-child{color:var(--muted);width:34%}
+.cmp td:last-child{font-weight:600}
+.cmp tr:last-child td{border-bottom:0}
+.cmpwrap{overflow-x:auto}
+</style>
+<section class="alt" id="compare">
+  <div class="wrap">
+    <h2>Meo Cat vs imported badges.</h2>
+    <p class="subhead">বিদেশ থেকে আসা স্ক্রিনওয়ালা ব্যাজ অনলাইনে পাওয়া যায়। সৎভাবেই বলি, কোথায় ওরা এগিয়ে আর কোথায় আমরা।</p>
+    <div class="cmpwrap">
+      <table class="cmp">
+        <thead><tr><th>Feature</th><th>Imported badge</th><th>Meo Cat</th></tr></thead>
+        <tbody>
+          <tr><td>বাংলা on screen</td><td>দেখায় না</td><td>দেখায়</td></tr>
+          <tr><td>Shape</td><td>আয়তাকার স্ক্রিন পিন</td><td>বিড়ালের চরিত্র</td></tr>
+          <tr><td>Warranty</td><td>দেশে কেউ দেয় না</td><td>৬ মাসের রিপ্লেসমেন্ট</td></tr>
+          <tr><td>If it breaks</td><td>ফেলে দেওয়া ছাড়া উপায় নেই</td><td>যে বানিয়েছে তার সাথে কথা</td></tr>
+          <tr><td>Delivery</td><td>১৫ থেকে ৩০ দিন</td><td>১ থেকে ৪ দিন</td></tr>
+          <tr><td>Price</td><td>সাধারণত বেশি, সাথে শুল্ক</td><td>৳1000</td></tr>
+          <tr><td>Where they win</td><td>ফিনিশিং আর অ্যাপ বেশি পালিশ করা</td><td>এখনও প্রথম ব্যাচ</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<style>
+.tl{margin-top:40px;display:grid;gap:0;max-width:760px}
+.tl-item{display:grid;grid-template-columns:34px 1fr;gap:20px;padding-bottom:30px;position:relative}
+.tl-item:not(:last-child)::before{content:"";position:absolute;left:16px;top:34px;bottom:0;width:2px;background:var(--border)}
+.tl-dot{width:34px;height:34px;border-radius:50%;background:var(--card);border:2px solid var(--ink);display:grid;place-items:center;font-family:var(--mono);font-size:13px;font-weight:600;z-index:1}
+.tl-item h3{font-size:18.5px;margin:4px 0 6px;font-weight:700}
+.tl-item p{margin:0;color:var(--muted);font-size:16px}
+</style>
+<section id="after">
+  <div class="wrap">
+    <h2>What happens after you order.</h2>
+    <p class="subhead">ক্যাশ অন ডেলিভারিতে অনেকেই দ্বিধায় থাকেন। তাই পুরো ধাপটা আগেই লিখে দিলাম।</p>
+    <div class="tl">
+      <div class="tl-item"><div class="tl-dot">১</div><div><h3>Confirm on WhatsApp</h3><p>ফর্ম পূরণ করলে WhatsApp খুলে যাবে, মেসেজটা আগে থেকেই লেখা থাকবে। পাঠিয়ে দিলেই হলো।</p></div></div>
+      <div class="tl-item"><div class="tl-dot">২</div><div><h3>We call to confirm</h3><p>ঠিকানা আর স্ক্রিনে কোন নাম বসবে, দুটোই মিলিয়ে নেওয়া হবে। কোনো অগ্রিম টাকা নেই, ঢাকার বাইরে শুধু ডেলিভারি চার্জ লাগে।</p></div></div>
+      <div class="tl-item"><div class="tl-dot">৩</div><div><h3>Name set, then shipped</h3><p>চাইলে আমরাই তোমার নাম সেট করে পাঠিয়ে দেব, যাতে বাক্স খুলেই দেখতে পাও। পরে QR দিয়ে যখন খুশি বদলে নিতে পারবে।</p></div></div>
+      <div class="tl-item"><div class="tl-dot">৪</div><div><h3>Pay when it reaches you</h3><p>ডেলিভারিম্যানের সামনেই বাক্স খুলে দেখে নিতে পারবে। ঢাকায় ১ থেকে ২ দিন, বাইরে ২ থেকে ৪ দিন।</p></div></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.faq-wrap{max-width:740px;margin-top:32px}
+details{border-bottom:1px solid var(--border);padding:18px 0}
+summary{font-weight:600;font-size:17.5px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--mono);font-size:19px;color:var(--muted)}
+details[open] summary::after{content:"−"}
+details p{margin:10px 0 0;color:var(--muted);font-size:16px}
+</style>
+<section class="alt" id="faq">
+  <div class="wrap">
+    <h2>Questions people ask.</h2>
+    <div class="faq-wrap">
+      <details><summary>Can I change the name later?</summary><p>হ্যাঁ, যতবার খুশি। পেছনের QR স্ক্যান করে নতুন নাম বসিয়ে সেভ করলেই হলো, বিশ সেকেন্ডের কাজ।</p></details>
+      <details><summary>Does the screen stay on all the time?</summary><p>স্ক্রিন সবসময় জ্বলে থাকে না। ব্যাগ স্থির থাকলে ডিভাইস ডিপ স্লিপে চলে যায়, শুধু নড়াচড়া পেলে কয়েক সেকেন্ডের জন্য জাগে। উপরের ক্যালকুলেটরে নিজের হিসাব দেখে নিতে পারো।</p></details>
+      <details><summary>What if the battery dies completely?</summary><p>না। নাম আর মুখ EEPROM-এ লেখা থাকে, যা বিদ্যুৎ ছাড়াও তথ্য ধরে রাখে। চার্জ দিলেই সব আগের মতো ফিরে আসবে।</p></details>
+      <details><summary>Will the QR code wear off?</summary><p>QR কোডটি একটি খাঁজের ভেতর বসিয়ে তার উপর স্বচ্ছ ইপক্সি রেজিনের শক্ত কোটিং দেওয়া হয়। সাথে একটা আলাদা QR কার্ডও বাক্সে থাকে, তাই কোনোভাবে নষ্ট হলেও অসুবিধা নেই।</p></details>
+      <details><summary>Can someone else change my charm?</summary><p>হাতে না পেলে পারবে না। QR কোডটা পেছনে, আর ব্লুটুথ রেডিও সাধারণত বন্ধ থাকে। দূর থেকে কেউ কিছু বদলাতে পারবে না।</p></details>
+      <details><summary>Is it waterproof?</summary><p>হালকা ছিটা সামলাতে পারে, কিন্তু এটি ওয়াটারপ্রুফ নয়। ভারী বৃষ্টিতে ব্যাগের ভেতরে রাখাই ভালো, বিশেষ করে চার্জিং পোর্টের কারণে।</p></details>
+      <details><summary>Do you deliver outside Dhaka?</summary><p>সারা বাংলাদেশে হোম ডেলিভারি হয়। ঢাকায় ১ থেকে ২ দিন, চার্জ ৳70। ঢাকার বাইরে ২ থেকে ৪ দিন, চার্জ ৳১২০।</p></details>
+    </div>
+  </div>
+</section>
+
+<style>
+.pre-top{display:grid;grid-template-columns:1.15fr 1fr;gap:44px;align-items:center;margin-top:38px}
+.batch{background:var(--ink);color:#fff;border-radius:20px;padding:32px}
+.batch .no{font-family:var(--mono);font-size:12.5px;letter-spacing:.14em;color:#B6AECB}
+.batch .count{font-family:var(--serif);font-size:54px;font-weight:700;line-height:1.05;margin-top:10px}
+.batch .count small{font-size:21px;font-weight:600;color:#9A92B0}
+.bar{height:9px;border-radius:99px;background:#3A3346;margin-top:20px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--warm);border-radius:99px}
+.batch .line{font-size:14.5px;color:#C2BBD6;margin-top:14px}
+.perk{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.perk li{display:grid;grid-template-columns:26px 1fr;gap:14px;font-size:16.5px}
+.perk b{font-family:var(--mono);font-size:13px;color:var(--warm);padding-top:4px}
+.perk span{color:var(--muted)}
+.perk span strong{color:var(--ink);font-weight:600;display:block}
+.pre-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}
+.pre-step{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px}
+.pre-step .k{font-family:var(--mono);font-size:12.5px;color:var(--warm);font-weight:600}
+.pre-step h3{font-size:18px;margin:8px 0 6px;font-weight:700}
+.pre-step p{margin:0;color:var(--muted);font-size:15.5px}
+.honest{margin-top:34px;border:1px dashed var(--border);border-radius:16px;padding:26px 28px;max-width:760px;background:var(--card)}
+.honest h3{font-family:var(--serif);font-size:21px;margin:0 0 10px}
+.honest p{margin:0 0 10px;color:var(--muted);font-size:16px}
+.honest p:last-child{margin-bottom:0}
+.pre-cta{margin-top:30px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+@media(max-width:840px){.pre-top{grid-template-columns:1fr;gap:30px}.pre-steps{grid-template-columns:1fr}}
+</style>
+<section id="preorder">
+  <div class="wrap">
+    <h2>Pre-order <span style="color:var(--warm)">Batch 01</span>.</h2>
+    <p class="subhead">প্রতিটা চার্ম অর্ডার পাওয়ার পর হাতে বানানো হয়, কারণ নামটা আগেই বসিয়ে পাঠাই। তাই আগে বুকিং, তারপর তৈরি।</p>
+
+    <div class="pre-top">
+      <div class="batch">
+        <div class="no">BATCH 01 · LIMITED RUN</div>
+        <div class="count"><span id="takenOut">০</span> <small>/ 100 reserved</small></div>
+        <div class="bar"><i id="batchBar" style="width:0%"></i></div>
+        <p class="line">ব্যাচ ০১ শেষ হলে ব্যাচ ০২ এর অপেক্ষা করতে হবে। পরের ব্যাচে দাম বাড়তে পারে, কারণ প্রথম ব্যাচের দামটা শুরুর দাম।</p>
+      </div>
+      <ul class="perk">
+        <li><b>০১</b><span><strong>Name pre-set at the workshop</strong>বাক্স খুললেই স্ক্রিনে তোমার নাম। পরে QR দিয়ে যখন খুশি বদলাতে পারবে।</span></li>
+        <li><b>০২</b><span><strong>Batch number engraved</strong>০০১ থেকে ১০০ পর্যন্ত। প্রথম ব্যাচের প্রতিটা পিসের নিজস্ব নম্বর থাকবে।</span></li>
+        <li><b>০৩</b><span><strong>Launch price</strong>ব্যাচ ০১ এর দাম ৳1000। পরের ব্যাচে যা দাম হবে, তোমার ক্ষেত্রে প্রযোজ্য হবে না।</span></li>
+        <li><b>০৪</b><span><strong>৳200 to reserve</strong>বিকাশে পাঠালেই জায়গা পাকা। বাকি টাকা হাতে পাওয়ার দিন।</span></li>
+      </ul>
+    </div>
+
+    <div class="pre-steps">
+      <div class="pre-step"><div class="k">STEP 01</div><h3>Book on WhatsApp</h3><p>নিচের বাটনে চাপলে মেসেজ লেখা অবস্থায় WhatsApp খুলবে। রঙ আর নামটা জানিয়ে দাও।</p></div>
+      <div class="pre-step"><div class="k">STEP 02</div><h3>৳200 on bKash</h3><p>নম্বরটা আমরা মেসেজে পাঠাব। টাকা পেলেই তোমার ব্যাচ নম্বর জানিয়ে দেওয়া হবে।</p></div>
+      <div class="pre-step"><div class="k">STEP 03</div><h3>Built, then delivered</h3><p>তোমার পিসটা তৈরি হলে আগে ছবি পাঠাব, তারপর কুরিয়ারে যাবে। বাকি ৳800 ডেলিভারিতে।</p></div>
+    </div>
+
+    <div class="honest">
+      <h3>Honestly, a few things.</h3>
+      <p>এটা প্রথম ব্যাচ। ছাঁচ, বোর্ড আর ফার্মওয়্যার সবই নতুন, তাই তারিখ পিছিয়ে যেতে পারে। পিছালে আমরা নিজে থেকে জানাব, অজুহাত দেব না।</p>
+      <p>তারিখ পিছালে বা তোমার মত বদলালে <strong style="color:var(--ink)">৳২০০ পুরোটা ফেরত</strong>, কোনো প্রশ্ন ছাড়াই। বুকিংয়ের টাকা আটকে রাখার জিনিস না।</p>
+      <p>আর ডেলিভারির আগে যদি দেখি জিনিসটা আমাদের নিজের মানে পৌঁছায়নি, আমরা ব্যাচ পিছিয়ে দেব। খারাপ জিনিস পাঠিয়ে প্রথম একশো কাস্টমার নষ্ট করার চেয়ে দেরি করা ভালো।</p>
+    </div>
+
+    <div class="pre-cta">
+      <button type="button" class="btn primary" onclick="sendPreOrder()">Pre-order on WhatsApp</button>
+      <span style="font-size:15px;color:var(--muted)">৳200 to reserve · ৳1000 total · delivery extra</span>
+    </div>
+  </div>
+</section>
+
+<style>
+.order-card{background:var(--card);border:1px solid var(--border);border-radius:22px;padding:36px;margin-top:36px;display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.form-group{margin-bottom:16px}
+.form-group label{display:block;font-size:14.5px;font-weight:600;margin-bottom:6px}
+.form-group input,.form-group select{width:100%;padding:11px 14px;border:1px solid var(--border);border-radius:10px;font-family:var(--sans);font-size:15.5px;background:var(--bg)}
+.summary-side{display:flex;flex-direction:column;justify-content:center;border-left:1px solid var(--border);padding-left:32px}
+@media(max-width:840px){.order-card{grid-template-columns:1fr;gap:28px;padding:26px}.summary-side{border-left:0;border-top:1px solid var(--border);padding-left:0;padding-top:26px}}
+</style>
+<section id="order">
+  <div class="wrap">
+    <h2>Booking form.</h2>
+    <p class="subhead">নিচের তথ্যগুলো পূরণ করলে WhatsApp খুলে যাবে, মেসেজ আগে থেকেই লেখা থাকবে। পাঠিয়ে দিলেই আমরা বিকাশ নম্বর আর তোমার ব্যাচ নম্বর জানিয়ে দেব।</p>
+    <div class="order-card">
+      <div>
+        <div class="form-group"><label for="orderName">Name on screen</label><input type="text" id="orderName" maxlength="11" placeholder="যেমন: MEHEDI"></div>
+        <div class="form-group"><label for="orderColor">Colour</label><select id="orderColor"><option value="মিডনাইট ব্ল্যাক">মিডনাইট ব্ল্যাক</option><option value="পার্ল হোয়াইট">পার্ল হোয়াইট</option></select></div>
+        <div class="form-group"><label for="orderAddress">Your name, phone and address</label><input type="text" id="orderAddress" placeholder="যেমন: রাফি, ০১৭XXXXXXXX, ধানমন্ডি, ঢাকা"></div>
+        <button type="button" class="btn primary" style="width:100%;margin-top:8px" onclick="sendWhatsAppOrder()">Send booking on WhatsApp</button>
+      </div>
+      <div class="summary-side">
+        <p style="font-size:13px;font-weight:700;color:var(--muted);margin:0 0 8px">BOOKING SUMMARY</p>
+        <p style="margin:0 0 12px;font-size:17px"><strong>Meo Mini, Batch 01</strong> · ৳1000</p>
+        <p style="margin:0 0 12px;color:var(--muted);font-size:15.5px">এখন বিকাশে ৳২০০<br>ডেলিভারিতে বাকি ৳800<br>ডেলিভারি চার্জ ঢাকায় ৳70, বাইরে ৳১২০<br> </p>
+        <p style="margin:12px 0 0;font-size:15px">সরাসরি WhatsApp: <a href="https://wa.me/8801964301859" style="font-weight:600">+880 1964-301859</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+footer{border-top:1px solid var(--border);padding:36px 0;color:var(--muted);font-size:14.5px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
+</style>
+<footer><div class="wrap">
+  <span><strong>Meo Cat</strong> · Made in Bangladesh 🇧🇩</span>
+  <span>© 2026 Meo Cat Workshop</span>
+</div></footer>
+
+<script>
+(function(){
+  /* ====== এখানে দুটো সংখ্যা তুমি নিজে বদলাবে ======
+     BATCH_TAKEN  = এখন পর্যন্ত যতগুলো সত্যিকারের বুকিং পেয়েছ
+     BATCH_SIZE   = ব্যাচে মোট কত পিস
+     সত্যি সংখ্যাই লিখবে। বাড়িয়ে লিখলে প্রথম কাস্টমার ধরে ফেলবে
+     আর তখন বাকি সব দাবিও মানুষ বিশ্বাস করবে না। */
+  var BATCH_TAKEN = 0;
+  var BATCH_SIZE  = 100;
+
+  var bn = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
+  function toBn(s){ return String(s).replace(/\d/g, function(d){ return bn[+d]; }); }
+
+  var nameInput = document.getElementById('nameInput');
+  var screenName = document.getElementById('screenName');
+  var screenFace = document.getElementById('screenFace');
+  var catBody = document.getElementById('catBody');
+
+  function paintName(v){
+    var val = (v === undefined ? nameInput.value : v).trim();
+    screenName.textContent = val || 'MEO CAT';
+    screenName.classList.toggle('bn', /[ঀ-৿]/.test(val));
+  }
+  nameInput.addEventListener('input', function(){ paintName(); });
+
+  document.querySelectorAll('#nameChips .chip').forEach(function(b){
+    b.addEventListener('click', function(){ nameInput.value = b.dataset.name; paintName(); });
+  });
+  document.querySelectorAll('#faceChips .chip').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('#faceChips .chip').forEach(function(x){ x.classList.remove('active'); });
+      b.classList.add('active');
+      screenFace.textContent = b.dataset.face;
+    });
+  });
+  document.querySelectorAll('#colorChips .chip').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('#colorChips .chip').forEach(function(x){ x.classList.remove('active'); });
+      b.classList.add('active');
+      catBody.className = 'cat-body ' + b.dataset.color;
+    });
+  });
+
+  var range = document.getElementById('walkRange');
+  var walkVal = document.getElementById('walkVal');
+  var dayOut = document.getElementById('dayOut');
+  var dayNote = document.getElementById('dayNote');
+  function calcDays(){
+    var h = parseFloat(range.value);
+    var onHours = h / 3;                     // screen awake about a third of moving time
+    var daily = onHours * 35 + (24 - onHours) * 0.06;
+    var days = Math.round(200 / daily);      // 250 mAh, 80 percent usable
+    walkVal.textContent = toBn(h.toFixed(1).replace('.0','')) + ' ঘণ্টা';
+    dayOut.textContent = toBn(days);
+    dayNote.textContent = 'দিনে প্রায় ' + toBn(Math.round(onHours * 60)) + ' মিনিট স্ক্রিন জ্বলবে';
+  }
+  range.addEventListener('input', calcDays);
+  calcDays();
+  paintName();
+
+  var takenOut = document.getElementById('takenOut');
+  var batchBar = document.getElementById('batchBar');
+  if (takenOut && batchBar) {
+    takenOut.textContent = toBn(BATCH_TAKEN);
+    batchBar.style.width = Math.min(100, Math.round(BATCH_TAKEN / BATCH_SIZE * 100)) + '%';
+  }
+
+  function openWhatsApp(msg){
+    window.open('https://wa.me/8801964301859?text=' + encodeURIComponent(msg), '_blank');
+  }
+
+  window.sendPreOrder = function(){
+    openWhatsApp('আসসালামু আলাইকুম Meo Cat! ব্যাচ ০১ এর জন্য একটি Meo Mini প্রি-অর্ডার করতে চাই।\n\nবিকাশ নম্বরটা জানাবেন, ৳২০০ বুকিং পাঠিয়ে দিচ্ছি।\n\nরঙ:\nস্ক্রিনের নাম:\nঠিকানা ও ফোন:');
+  };
+
+  window.sendWhatsAppOrder = function(){
+    var tag = document.getElementById('orderName').value.trim() || 'উল্লেখ করা হয়নি';
+    var color = document.getElementById('orderColor').value;
+    var addr = document.getElementById('orderAddress').value.trim() || 'দেওয়া হয়নি';
+    openWhatsApp('আসসালামু আলাইকুম Meo Cat! ব্যাচ ০১ এর জন্য একটি Meo Mini বুক করতে চাই।\n\nরঙ: ' + color + '\nস্ক্রিনের নাম: ' + tag + '\nঠিকানা ও ফোন: ' + addr + '\n\n৳২০০ বুকিংয়ের জন্য বিকাশ নম্বরটা জানাবেন।');
+  };
+})();
+</script>
+
+</body>
+</html>
